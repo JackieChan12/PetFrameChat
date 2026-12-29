@@ -4,3 +4,4 @@
 *.webp binary
 engine/pokemon-overlay.js -diff linguist-generated=true
 characters/*.json -diff linguist-generated=true
+players/paseo/client/sprites.ts -diff linguist-generated=true

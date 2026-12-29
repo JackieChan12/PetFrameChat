@@ -1,5 +1,17 @@
 # PetFrameChat · PixelStudio V5
 
+## Bắt đầu tại đây
+
+**[Hướng dẫn cho người dùng và AI](HUONG-DAN-PETFRAMECHAT.md)** · [Danh sách trình hiển thị theo ứng dụng](players/README.md)
+
+| Mục tiêu | Thư mục hoặc tệp cần mở |
+| --- | --- |
+| Tạo nhân vật và chuyển động | [PixelStudio V5](PixelStudio.md) ở thư mục gốc |
+| Hiển thị trên Paseo MF | [players/paseo](players/paseo/) · plugin cài từ thư mục nguồn |
+| Cập nhật mod Antigravity | [players/antigravity](players/antigravity/) · cần mod tương thích có sẵn |
+
+ZIP của repo chứa mã nguồn. Phiên bản hiện tại chưa có chức năng nhập ZIP nhân vật dùng chung cho mọi ứng dụng.
+
 ## Xem thử trên Windows
 
 Tải hoặc clone toàn bộ repo rồi mở **preview.html** bằng Chrome hoặc Edge. Bản xem thử có sẵn engine, chạy trực tiếp mà không cần máy chủ hay Node.js. Xem [hướng dẫn tạo nhân vật](PixelStudio.md) để chuẩn bị sprite.
