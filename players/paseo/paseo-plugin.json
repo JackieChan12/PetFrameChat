@@ -1,0 +1,9 @@
+{
+  "id": "petframechat-paseo",
+  "name": "PetFrameChat",
+  "description": "Nhân vật PixelStudio trên mép khung chat Paseo. Nhấp để tung chiêu, chuột phải để đổi nhân vật.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.20.2 <0.21.0"
+  }
+}
