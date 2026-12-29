@@ -1,0 +1,12 @@
+{
+  "id": "moo",
+  "name": "Moo",
+  "move": "Solar Pulse",
+  "primary": "#ff792e",
+  "secondary": "#32e6ff",
+  "accent": "#ff4554",
+  "core": "#fffbd9",
+  "glow": "rgba(255,125,40,.8)",
+  "effect": "beam",
+  "prompt": "adorable orange robot cyan eyes ivory gloves"
+}

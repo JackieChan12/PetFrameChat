@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelStudio V5 · Xem chuyển động</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070f1f;color:#edf7ff;font:15px system-ui,sans-serif}main{max-width:952px;padding:28px 20px 100px;margin:auto}header,.controls,.composer,.line{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}small,output{font:600 12px monospace;letter-spacing:.12em;color:#8adcfb}h1{font-size:clamp(26px,5vw,40px);margin:5px 0 16px;letter-spacing:-.04em}canvas#screen{width:100%;display:block;background:#132446 url(assets/ash/lake.png) center/cover;cursor:pointer}section{border-radius:18px;overflow:hidden;background:#101e37;border:1px solid #243654}.controls{padding:10px 14px}button,select{cursor:pointer;border:0;border-radius:9px;background:#233758;color:white;font:600 14px system-ui;padding:10px 14px}button.accent{color:#051524;background:#67e5ff}input{min-width:30px;flex:1;accent-color:#59dffe;cursor:pointer}#play{width:99px}.composer{position:relative;padding:10px;margin-top:169px;background:#102038;border:1px solid #385378;border-radius:14px}textarea{height:32px;flex:1;min-width:0;resize:none;background:none;color:white;border:0;outline:none;font:inherit;padding:5px}textarea::placeholder{color:#8eacc8}.composer:focus-within{border-color:#72ddff}.line{margin-top:26px}h2{font-size:18px;margin:0}p{margin:6px 0;color:#adc6e0;font-size:14px;line-height:1.54}.agy-pkmn-dock{max-width:94vw;overflow:auto;white-space:nowrap}#phase{font-size:14px;color:#dcebff}button[aria-pressed=true]{background:#9cf4fa;color:#081934}@media(max-width:600px){main{padding:20px 10px 94px}.controls{padding:7px;gap:6px}button,select{font-size:12px;padding:10px 8px}output{display:none}#play{width:78px}#phase{font-size:12px}}
+
+.controls {flex-wrap:wrap}
+#seek {min-width:92px}
+#phase {text-align:right}
+@media(max-width:550px){
+ .composer .agy-pkmn-canvas{left:-10px;right:-10px;width:calc(100% + 20px)}
+ .composer .agy-pkmn-tag{max-width:calc(100vw - 40px);white-space:normal;overflow-wrap:anywhere;left:auto;right:6px}
+ .agy-pkmn-dock{left:10px;right:10px;max-width:none}
+ .agy-pkmn-dock button{flex-shrink:0}
+ #seek{order:5;flex-basis:100%}.controls{justify-content:space-between}header{align-items:flex-start;gap:4px}h1{font-size:22px}#moveLabel{font-size:10px}.composer{margin-top:140px}}
+</style>
+<main><header><div><small id="moveLabel">PIXELSTUDIO V5</small><h1 id="charTitle">PixelStudio V5</h1></div><span id="phase"></span></header>
+<section><canvas id="screen" width="912" height="432" aria-label="Hoạt ảnh chi tiết từng động tác"></canvas>
+<div class="controls"><button class="accent" id="play">Tạm dừng</button><input type="range" min="0" max="191" value="0" id="seek" aria-label="Chọn khung hình"><output id="counter"></output><select id="speed" aria-label="Tốc độ"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="hold" aria-pressed="false">Giữ chiêu</button><button id="reset">Xem lại</button></div></section>
+<div class="line"><h2>Thử trong khung chat</h2><button id="run">Tung chiêu</button></div>
+<p>Gõ để tích năng lượng. Nhấn Enter, bấm Gửi hoặc chạm vào nhân vật để lấy đà vung chiêu. Chọn nhân vật ở góc dưới phải. Dùng phím ← và → để xem từng khung khi tạm dừng.</p>
+<div class="composer" data-agy-composer="true"><textarea aria-label="Tin nhắn thử" placeholder="Nhập tin nhắn…"></textarea><button class="accent" id="send" type="submit" data-agy-send="true">Gửi</button></div></main>
+<script src="./engine/pokemon-overlay.js"></script>
+<script>
+const el=id=>document.getElementById(id),mod=window.__AGY_POKEMON_PIXEL_MOD__,screenEl=el('screen'),context=screenEl.getContext('2d'),box=document.querySelector('textarea')
+mod.setTheme('ash_greninja')
+let prev=0,playing=true,pos=0,last=-1,lastKey='',holding=false
+const legacy=new Map()
+function playState(flag){playing=flag;el('play').textContent=flag?'Tạm dừng':'Phát'}
+function drawLegacy(theme,n){
+ const key=n<28||n>=166?'idle':n<124?(theme.poses.fly&&n>=52?'fly':'charge'):'cast'
+ const p=theme.poses[key]||theme.poses.idle
+ if(!legacy.has(p)){
+   const img=new Image()
+   img.onload=()=>{last=-1}
+   img.src=p.src
+   legacy.set(p,img)
+ }
+ const img=legacy.get(p)
+ if(!img.naturalWidth)return false
+ const k=Math.min(208/img.naturalHeight,345/img.naturalWidth)
+ const w=img.naturalWidth*k,h=img.naturalHeight*k
+ context.save()
+ context.translate(196,374)
+ context.scale(p.flipBase||1,1)
+ context.imageSmoothingEnabled=false
+ context.drawImage(img,-w/2,-h,w,h)
+ context.restore()
+ return true
+}
+function animate(now){
+ const key=mod.getActiveKey()
+ if(key!==lastKey){last=-1;lastKey=key;pos=0;lock(false);playState(true)}
+ const info=mod.getTheme(key)
+ const atlas=!!info?.atlas
+ if(playing&&prev&&last>=0)pos=(pos+Math.min(85,now-prev)*.03*Number(el('speed').value))%192
+ prev=now
+ const start=atlas?52:64
+ if(holding&&pos>=112)pos=start+(pos-start)%(112-start)
+ const n=Math.floor(pos)
+ if(n!==last){
+   const title=info?.name||'Đã ẩn nhân vật'
+   if(el('charTitle').textContent!==title){
+     el('charTitle').textContent=title
+     el('moveLabel').textContent='PIXELSTUDIO V5'+(info?' · '+info.move.toUpperCase():'')
+   }
+   context.clearRect(0,0,912,432)
+   let ok=true
+   if(info){
+     context.beginPath();context.ellipse(196,374,110,9,0,0,Math.PI*2);context.fillStyle='#03122da0';context.fill()
+     for(let j=0;j<4;j++){const k=(n/72+j*.25)%1;context.beginPath();context.ellipse(197,374,50+128*k,4+12*k,0,0,Math.PI*2);context.strokeStyle='rgba(95,209,255,'+(.6*(1-k))+')';context.stroke()}
+   }
+   if(atlas){
+     ok=mod.drawPackMovie(context,key,n,196,374,2.25,774)
+     const {frame:f,progress:t}=mod.movieFrame(n)
+     el('phase').textContent=f<24?'Đứng chờ':f<36?'Nâng tay':f<60?'Tích năng lượng':f<68?'Lấy đà':t===null?'Vung tay':f>=86?'Thu thế':t<.48?'Phóng chiêu':'Va chạm'
+   }else if(key==='ash'){
+     const q=n<76?n:n<112?64:n-48,idx=n<76?n:n<112?n+68:n-48
+     ok=mod.drawNinja(context,q,189,374,1,774,idx)
+     el('phase').textContent=n<14?'Đứng chờ':n<34?'Nâng tay':n<64?'Tụ nước':n<124?'Giữ chiêu':q<81?'Lấy đà':q<88?'Vung tay':q<104?'Phóng phi tiêu':q<116?'Nước vỡ tung':'Thu thế'
+   }else if(info){
+     ok=drawLegacy(info,n)
+     el('phase').textContent=n<28||n>=166?'Đứng chờ':n<124?'Tích năng lượng':'Tung chiêu'
+   }else el('phase').textContent=''
+   if(ok)last=n
+   el('counter').textContent=String(n+1).padStart(3,'0')+' / 192'
+   el('seek').value=n
+ }
+ requestAnimationFrame(animate)
+}
+document.addEventListener('keydown',e=>{
+ if(playing||!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.matches('input,select,textarea'))return
+ e.preventDefault();lock(false);pos=(Math.floor(pos)+(e.key==='ArrowRight'?1:191))%192
+})
+el('seek').oninput=e=>{lock(false);playState(false);pos=+e.target.value}
+screenEl.onclick=el('play').onclick=()=>playState(!playing)
+function lock(v){holding=v;el('hold').setAttribute('aria-pressed',String(v));el('hold').textContent=v?'Thả chiêu':'Giữ chiêu'}
+el('hold').onclick=()=>{lock(!holding);const start=mod.getTheme(mod.getActiveKey())?.atlas?52:64;if(holding&&(pos<start||pos>=112))pos=start;playState(true)}
+el('reset').onclick=()=>{lock(false);pos=0;playState(true)}
+el('run').onclick=()=>{const k=mod.getActiveKey?.();if(!k||k==='off')mod.setTheme('ash_greninja');mod.cast(1)}
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!box.value.trim())mod.cast(1);box.value=''}}
+el('send').onclick=()=>{box.value=''}
+requestAnimationFrame(animate)
+</script></html>

@@ -1,0 +1,119 @@
+{
+  "id": "ash_greninja",
+  "name": "Ash-Greninja V5",
+  "move": "Giant Water Shuriken",
+  "primary": "#1e90ff",
+  "secondary": "#38f2ff",
+  "accent": "#ff3b6b",
+  "core": "#e0fbff",
+  "glow": "rgba(30,144,255,.78)",
+  "effect": "projectile",
+  "flipBase": 1,
+  "grid": [
+    3,
+    2
+  ],
+  "prompt": "Ash-Greninja 6-pose combat cycle: crossed-arms standing idle, uncrossing arms, two-handed ninja mudra hand-seal, deep crouch water charge, backward-coiled throw windup, explosive forward lunge throw",
+  "grips": [
+    null,
+    null,
+    [
+      21,
+      -41
+    ],
+    [
+      0,
+      -33
+    ],
+    [
+      -28,
+      -60
+    ],
+    [
+      47,
+      -41
+    ]
+  ],
+  "rearArm": {
+    "outline": [
+      [
+        -36,
+        -67
+      ],
+      [
+        -23,
+        -67
+      ],
+      [
+        -22,
+        -56
+      ],
+      [
+        -15,
+        -51
+      ],
+      [
+        -6,
+        -50
+      ],
+      [
+        -6,
+        -45
+      ],
+      [
+        -19,
+        -45
+      ],
+      [
+        -37,
+        -56
+      ]
+    ],
+    "shoulder": [
+      -5,
+      -48
+    ],
+    "elbow": [
+      -18,
+      -48
+    ],
+    "hand": [
+      -28,
+      -60
+    ],
+    "angles": [
+      [
+        -0.6,
+        -0.5
+      ],
+      [
+        -0.58,
+        -1.17
+      ],
+      [
+        -0.4,
+        -0.52
+      ],
+      [
+        -0.1,
+        -0.13
+      ],
+      [
+        0,
+        -0.04
+      ],
+      [
+        0.22,
+        0.04
+      ],
+      [
+        1.36,
+        0.67
+      ],
+      [
+        2.48,
+        1.65
+      ]
+    ]
+  }
+}

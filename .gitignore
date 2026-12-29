@@ -1,0 +1,9 @@
+node_modules/
+live-mod/
+PixelStudio-V5.html
+*.zip
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

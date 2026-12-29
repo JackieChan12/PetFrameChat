@@ -1,0 +1,15 @@
+{
+  "name": "pet-frame-chat",
+  "version": "5.0.0",
+  "private": true,
+  "description": "PixelStudio sprite compiler and Antigravity chat overlay",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --check engine/pokemon-overlay.js && node test-studio.mjs && node test-ashgreninja.mjs && node test.mjs && node test-ash.mjs && node test-mega.mjs",
+    "portable": "node portable.mjs",
+    "stage": "node install-mod.mjs --stage"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}

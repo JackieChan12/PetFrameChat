@@ -1,0 +1,13 @@
+{
+  "id": "ash",
+  "name": "Ash-Greninja",
+  "move": "Water Shuriken",
+  "primary": "#269DF7",
+  "secondary": "#61EBFF",
+  "accent": "#FF5372",
+  "core": "#DDFAFF",
+  "glow": "rgba(35,174,240,.7)",
+  "effect": "projectile",
+  "flipBase": 1,
+  "prompt": "Ash-Greninja, crossed arms, raises a swirling water shuriken, steps and throws."
+}

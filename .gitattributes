@@ -1,0 +1,6 @@
+* text=auto
+*.cmd text eol=crlf
+*.png binary
+*.webp binary
+engine/pokemon-overlay.js -diff linguist-generated=true
+characters/*.json -diff linguist-generated=true
